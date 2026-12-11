@@ -1,12 +1,10 @@
-/* يلغي نسخة الخدمة القديمة التي كانت على هذا المسار بعد نقل التطبيق إلى /hidaya/ */
+/* عامل الخدمة القديم على /nur/: يلغي نفسه، والزائر بيحوّل للمسار الجديد من صفحة /nur/.
+   لا يمسّ أي كاش: التطبيقان على نفس الأصل، و«هداية» بيخزّن تحميله للأوفلاين
+   في bucket اسمه nur-offline — أي مسح هنا معناه ضياع تحميل المستخدم. */
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) {
   e.waitUntil(
-    caches.keys().then(function (keys) {
-      return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-    }).then(function () {
-      return self.registration.unregister();
-    }).then(function () {
+    self.registration.unregister().then(function () {
       return self.clients.claim();
     })
   );
